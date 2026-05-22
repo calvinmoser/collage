@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Techie Table — Tutoring</title>
+<title>TechieTable — Tutoring</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&family=Permanent+Marker&family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared.css">
 <style>
@@ -159,11 +159,12 @@ body {
   font-size: clamp(2rem, 5vw, 3.8rem);
   color: #fff;
   background: rgba(107, 47, 217, 0.88);
-  display: inline-block;
+  display: block;
+  width: fit-content;
   padding: 2px 22px 2px 14px;
   letter-spacing: 0.06em;
   clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
-  margin-bottom: 1rem;
+  margin-bottom: 0.6rem;
 }
 
 .sec-head.green {
@@ -176,14 +177,21 @@ body {
 .body-text {
   font-family: 'IBM Plex Mono', monospace;
   font-size: clamp(0.75rem, 1.5vw, 0.9rem);
-  line-height: 1.85;
+  line-height: 2.1;
   color: white;
   background: rgba(0,0,0,0.6);
-  padding: 12px 18px;
+  border-left: 3px solid rgba(107, 47, 217, 0.75);
+  padding: 3px 14px 3px 10px;
   display: inline;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   letter-spacing: 0.025em;
+}
+
+.s-right .body-text {
+  border-left: none;
+  border-right: 3px solid rgba(0, 160, 100, 0.75);
+  padding: 3px 10px 3px 14px;
 }
 
 /* ── TAGS ── */
@@ -381,9 +389,9 @@ a.qr-link:hover { opacity: 0.82; }
   <!-- HERO -->
   <div class="hero">
     <div class="label-main">Sit at the Table</div>
-    <div class="label-sub">Advanced Full-Stack Development</div>
+    <div class="label-sub">Advanced Full-Stack Tutoring</div>
     <div class="label-mono">One-on-one &nbsp;·&nbsp; All levels &nbsp;·&nbsp; Real frameworks &nbsp;·&nbsp; Real experience</div>
-    <div class="label-cred">5 years training full-stack bootcamp cohorts</div>
+    <div class="label-cred">Get matched with a tutor — 5+ years bootcamp experience, minimum</div>
 
     <div class="price-float">
       <div class="price-free">First hour free</div>
@@ -394,7 +402,7 @@ a.qr-link:hover { opacity: 0.82; }
 
   <!-- SPECIALTIES -->
   <div class="s-left">
-    <div class="sec-head">Full-Stack Development</div>
+    <div class="sec-head">Full-Stack Tutoring</div>
     <div class="tags">
       <span class="tag">Spring Boot</span>
       <span class="tag">ASP.NET Core Web API</span>
@@ -454,13 +462,13 @@ a.qr-link:hover { opacity: 0.82; }
     <div class="cta-text">Sit at<br><span>the table.</span></div>
     <div>
       <div class="qr-block">
-        <a href="https://matrix.to/#/@calvin:techietable.com" target="_blank" rel="noopener" class="qr-link">
+        <a href="https://matrix.to/#/@coach:techietable.com" target="_blank" rel="noopener" class="qr-link">
           <div id="qr"></div>
         </a>
         <div class="qr-label">
           <span>Message on Matrix</span>
           Scan or click to reach out<br>and book your<br>free first hour
-          <a href="https://matrix.to/#/@calvin:techietable.com" target="_blank" rel="noopener" class="qr-matrix-link">@calvin:techietable.com →</a>
+          <a href="https://matrix.to/#/@coach:techietable.com" target="_blank" rel="noopener" class="qr-matrix-link">@coach:techietable.com →</a>
         </div>
       </div>
       <a href="/contact" class="contact-link">
@@ -473,7 +481,7 @@ a.qr-link:hover { opacity: 0.82; }
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-  var matrixLink = 'https://matrix.to/#/@calvin:techietable.com';
+  var matrixLink = 'https://matrix.to/#/@coach:techietable.com';
   new QRCode(document.getElementById('qr'), {
     text: matrixLink,
     width: 96,
