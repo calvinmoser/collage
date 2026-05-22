@@ -1,5 +1,3 @@
-/* Iteration 33 */
-
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -9,21 +7,6 @@
 body {
   overflow-x: hidden;
   font-family: system-ui, sans-serif;
-}
-
-/* ── Iter label ── */
-
-#iter-label {
-  position: fixed;
-  top: 8px;
-  right: 12px;
-  z-index: 9999;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 11px;
-  font-family: system-ui, sans-serif;
-  letter-spacing: 0.04em;
-  pointer-events: none;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
 }
 
 /* ── Collage container ── */

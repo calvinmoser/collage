@@ -1,4 +1,3 @@
-// Iteration 44
 'use strict';
 
 // ── Configuration ─────────────────────────────────────────────────────────────
@@ -678,18 +677,13 @@ async function buildCollage() {
   const W = window.innerWidth;
   const H = window.innerHeight;
 
-  const t0 = performance.now();
-
   const spinnerSrc = SITE_IMAGES[Math.floor(Math.random() * SITE_IMAGES.length)].src;
   showSpinner(spinnerSrc);
   await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
 
   // Phase 1: kick off site image fetches immediately, then fetch bg; show bg as soon as it arrives
-  const t1 = performance.now();
-  const sitePreloadStart = performance.now();
   SITE_IMAGES.forEach(({ src }) => { const img = new Image(); img.src = src; });
   const bgBlob = await fetch(`/api/background?w=${W}&h=${H}`).then(r => r.blob());
-  console.log(`[perf] bg fetch: ${(performance.now() - t1).toFixed(0)}ms  (${bgBlob.size} bytes)`);
 
   container.innerHTML = '';
   container.style.height = `${H}px`;
@@ -704,11 +698,8 @@ async function buildCollage() {
   container.appendChild(bgOverlay);
   const spinnerEl = document.getElementById('loading-spinner');
   if (spinnerEl) { spinnerEl.style.transition = 'background 0.4s'; spinnerEl.style.background = 'transparent'; }
-  console.log(`[perf] bg visible: ${(performance.now() - t0).toFixed(0)}ms`);
 
   // Phase 2: build site layer immediately (site images load from in-flight fetches as they arrive)
-  console.log(`[perf] site image preload: ${(performance.now() - sitePreloadStart).toFixed(0)}ms elapsed so far`);
-
   const effectiveFgW = Math.min(FG_W, W);
   const fgScale = Math.min(1, W / effectiveFgW);
   const siteWrapper = document.createElement('div');
@@ -724,15 +715,10 @@ async function buildCollage() {
     `overflow:visible`,
   ].join(';');
 
-  const t3 = performance.now();
   await buildSiteLayer(siteWrapper, effectiveFgW, H);
-  console.log(`[perf] buildSiteLayer: ${(performance.now() - t3).toFixed(0)}ms`);
   container.appendChild(siteWrapper);
 
-  const tBeforeRaf = performance.now();
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  console.log(`[perf] double-rAF: ${(performance.now() - tBeforeRaf).toFixed(0)}ms`);
-  console.log(`[perf] total buildCollage: ${(performance.now() - t0).toFixed(0)}ms  (viewport: ${W}x${H})`);
 
 }
 
